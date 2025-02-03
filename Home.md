@@ -3,7 +3,7 @@ Welcome to the EasyAuth wiki!
 Documentation Plan
 
 ### Readme
- -   Import links navigation banner (website, quickstart, usermanual, download)
+ -   Important links navigation banner (website, quickstart, usermanual, download)
  -   Features
  -   Download links
  -   Documentation links
@@ -13,9 +13,9 @@ Documentation Plan
 
 ### Wiki
  -   Video (embed)
- -   User Manual
+ -   [User Manual](https://github.com/jdalbey/EasyAuth/wiki/User-Manual)
  -   [FAQ](https://github.com/jdalbey/EasyAuth/wiki/FAQ#Troubleshooting)
- -   Sample 2FA pages
+
 
 ### Quick Start Guide
 
@@ -27,4 +27,4 @@ Documentation Plan
  -   Features
  -   Documentation Links
  -   Screenshot gallery
-
+ -   Sample 2FA pages
