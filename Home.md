@@ -2,7 +2,7 @@ Welcome to the EasyAuth wiki!
 
 ## Documentation Plan
 
-### Readme
+### [Readme](https://github.com/jdalbey/EasyAuth)
  -   Important links navigation banner (website, quickstart, usermanual, download)
  -   Features
  -   Download links
