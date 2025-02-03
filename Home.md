@@ -14,7 +14,7 @@ Documentation Plan
 ### Wiki
  -   Video (embed)
  -   User Manual
- -   [FAQ](https://github.com/jdalbey/EasyAuth/wiki/FAQ)
+ -   [FAQ](https://github.com/jdalbey/EasyAuth/wiki/FAQ#Troubleshooting)
  -   Sample 2FA pages
 
 ### Quick Start Guide
