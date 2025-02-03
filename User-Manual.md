@@ -257,7 +257,7 @@ Caution: **Import will overwrite your current vault.**
 - **Check File Format**: Ensure that the import file is in the correct format (JSON or URI) supported by EasyAuth.
 - **Backup Before Importing**: Consider exporting your current accounts before importing new ones to avoid data loss.
 
-## Using Preferences
+## 6.0 Using Preferences
 
 The Preferences Dialog allows you to customize various aspects of EasyAuth's behavior and appearance.
 
@@ -289,8 +289,109 @@ Theme determines the color scheme used for the appearance of the user interface,
 Light is the default, with dark text on a light background.
 The dark option presents light text on a dark background.
 
-## Technical Details
+## 7.0 Technical Reference
 
-This section discusses default file locations, hidden configuration options,
-and command line parameters.
-### Under Construction
+### 7.1 External Files
+
+EasyAuth manages two external files:
+
+* the "vault":  user accounts information.
+* configuration file: preference settings
+
+#### The Vault
+
+The user accounts information is stored in a JSON formatted file.  All the data is in plain-text except for the secret key which is encrypted.  An example entry might look like this:
+
+```
+  {
+    "issuer": "PayPal",
+    "label": "steve@gmail.com",
+    "secret": "gAAAAABnlFRLI45-j3RzwJZrOH7x_YMIScNsBt-ZYhjnnEZ3uAi-YR5alta_SDcQv
+0Bsq9rW3vi3OK7ZWP72cIEIfPHruW8NIEC81OVuZRwxa3eZJM2NprU=",
+    "last_used": "2025-01-26 14:48:41",
+    "used_frequency": 2,
+    "favorite": false
+  }
+```
+
+The default location for the vault is revealed in the About box.  On Linux the default is:
+
+`~/.var/app/org.redpoint.EasyAuth/data/vault.json`
+
+It is possible to specify an alternate location by changing a value in the config file (see below)
+
+The Export function decrypts the secret key and the exported file stores all fields as plain-text.
+
+#### Configuration File
+
+The user's preference settings are saved in a config file that uses standard .ini format.  The default settings are as follows:
+
+```
+[Settings]
+auto_find_qr = True
+minimize_after_copy = False
+minimize_during_qr_search = False
+animate_form_fill = True
+display_favicons = True
+secret_key_hidden = False
+language = English
+smart_filtering = False
+theme_name = light
+
+[System]
+alt_id = 
+win_data_dir = /home/jdalbey/AppData/Roaming/org.redpoint.EasyAuth/data
+linux_data_dir = /home/jdalbey/.var/app/org.redpoint.EasyAuth/data
+log_level = 20
+```
+
+The default location for the config file is:  `~/.config/EasyAuth/config.ini`
+
+During startup EasyAuth looks for the config file in the default location and if it isn't found will create it with default settings.
+
+The config file has two sections: 'Settings' is for settings the user can manager via the Preferences dialog. 'System' are "hidden" settings that are not available in the Preferences dialog but can be modified by advanced users via a text editor. 
+
+Not all of the user settings have been implemented as working features in version 0.1.
+
+Hidden settings should be modified with caution as mis-configuration may cause the application to fail.
+
+`log_level = 20`
+
+The setting describes the logging level for output of log messages.
+
+```
+DEBUG = 10
+INFO = 20
+WARNING = 30
+ERROR = 40
+```
+
+Read more about Python [logging](https://docs.python.org/3/library/logging.html).
+
+`alt_id =` 
+
+The secret keys are encrypted using a unique machine id and thus a vault is tied to a particular machine.  If you move the vault file to a different device and run EasyAuth it won't be able to decrypt the secret keys.  This setting provides a way to specify an alternate id to the machine id.  An example use case might be if someone stores their vault on a Network Attached Storage device and accesses the vault from two different machines.  In this scenario the config file on the auxiliary device can set the `alt_id` setting to the machine id of the primary machine, so they can both access the vault.
+
+`win_data_dir = /home/<user>/AppData/Roaming/org.redpoint.EasyAuth/data`
+`linux_data_dir = /home/<user>/.var/app/org.redpoint.EasyAuth/data`
+These settings specify the vault location on Windows and Linux, respectively.  Modify this setting if it is desirable to save the vault in another location.
+
+### 7.2 Command line parameters
+
+```
+usage: easyauth [-h] [-c CONFIG_FILE]
+
+A 2FA authenticator to hold your secret keys and generate one-time passwords.
+
+options:
+  -h, --help            show this help message and exit
+  -c CONFIG_FILE, --config_file CONFIG_FILE
+                        (Optional) The complete (absolute) path to the config
+                        file to be used for Preferences by the application.
+                        Most users can ignore this as the preferred mode of
+                        operation is to let the application use a default
+                        location.
+```
+
+Advanced users may want to sometimes use EasyAuth with different settings.  By specifying an alternate config file on the command line the application can be started with customized settings.
+
