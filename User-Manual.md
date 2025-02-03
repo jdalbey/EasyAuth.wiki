@@ -54,8 +54,8 @@ Simply download a binary executable file from the Releases page.
 
 #### 2.3 User Interface Overview
 
-When you launch EasyAuth the main window appears.
-
+When you launch EasyAuth the main window appears.  
+[Main window](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/Account-List.png)  
 At the top is the menu bar. 
 Below the menu bar is a toolbar with a button for adding an account, a search fields, and a countdown timer. The countdown timer refreshes the passcodes every thirty seconds.  
 
