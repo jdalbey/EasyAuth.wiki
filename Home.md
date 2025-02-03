@@ -1,6 +1,6 @@
 Welcome to the EasyAuth wiki!
 
-Documentation Plan
+## Documentation Plan
 
 ### Readme
  -   Important links navigation banner (website, quickstart, usermanual, download)
