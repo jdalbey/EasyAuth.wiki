@@ -17,6 +17,12 @@ EasyAuth helps with step 1 by scanning the QR code that website provides during 
 
 EasyAuth helps with step 2 by generating a time-base one-time passcode (TOTP) that you paste into the verification page during login.
 
+#### Warning
+As with any form of two-factor authentication, if the second-factor is compromised (e.g., your phone is lost or stolen) 
+you may lose access to your online accounts unless you have saved the recover codes you were issued initially. 
+This software is issued with no guarantee.  There is a risk of data loss, including loss of your secret keys.
+
+
 #### 1.2 Key Features
 
 EasyAuth simplifies two-factor authentication in two ways.  During setup EasyAuth automatically scans the QR code and retrieves the secret key.  It's not necessary to use your phone's camera to manually scan the QR code.  During authentication you simply click the TOTP to copy it and then paste it into the website. You don't have to get out your phone to read a text message or check your email for a verification code. Quick and hassle-free. 
