@@ -52,6 +52,13 @@ EasyAuth simplifies two-factor authentication in two ways.  During setup EasyAut
 
 Simply download a binary executable file from the Releases page.
 
+#### 2.2 First time use
+
+The first time you launch EasyAuth the application appears as shown here:
+![MainWindow-empty](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/MainWindow-empty.png)  
+The message indicates that no accounts have been created.
+To create an account follow the brief instructions in the [Quick Start Guide](https://github.com/jdalbey/EasyAuth/blob/master/docs/Quick%20Start%20Guide.md) or see section 3.1 below - Adding a New Account.
+
 #### 2.3 User Interface Overview
 
 When you launch EasyAuth the main window appears.  
@@ -98,7 +105,7 @@ A new account is created on the Add Account dialog page.
 
 1. In the main window, click on the "Add Account" button (or use the keyboard shortcut, Alt+A).  There is also an "Add Account" option under the File menu.
 2. The Add Account Dialog will appear.
-    <insert image>
+![Add Account Form](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/AddAccountForm.png)  
 3. The easiest way to proceed is to have the application fill in the fields automatically from a QR code. Open your web browser to the website 2FA setup page that presents a QR code.
 4. In EasyAuth, click the "Scan QR code" button. If the QR code is visible on the screen EasyAuth will find it and fill in the form fields. A brief notification popup will be displayed with the message "QR code found!"  <insert image>
 5. In the rare situation that you don't have a QR code the form fields can be filled manually. 
@@ -129,6 +136,7 @@ EasyAuth generates a verification code for you automatically so all you have to 
 ### Step-by-Step Instructions
 1. On the main window locate the account for the website requesting verification. (The search field can be used for finding a desired account.)
 2. Click the 6-digit TOTP code to copy it to the clipboard. A brief popup will announce "Copied" to acknowledge the operation.
+![TOTP-code](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/TOTP-code.png)  
 3. Return to the website verification form and paste the six-digit code into the verification field.  That's all there is to it. 
 4. If you are delayed in completing the copy-and-paste operation the 30-second activation period may expire and the website will decline to verify you. Simply click the next TOTP code that appears in the main window and try again.
 
