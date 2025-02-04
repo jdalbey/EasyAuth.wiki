@@ -152,7 +152,8 @@ However, should you desire to customize the account info, this dialog provides t
 1. **Open the Edit Account Dialog**:
    
    - In the main window, locate the account you want to edit.
-   - Click the pencil icon <image here> next to the account. The Edit Account Dialog will appear.
+   - Click the pencil icon <image here> next to the account. The Edit Account Dialog will appear.  
+![Edit Account Form](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/EditAccountDialog.png)  
    
 2. **Update Account Details**:
    - The Edit Account Dialog will display the current details of the account.
