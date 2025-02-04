@@ -66,7 +66,7 @@ The EasyAuth main window looks like this:
 At the top is the menu bar. 
 Below the menu bar is a toolbar with a button for adding an account, a search fields, and a countdown timer. The countdown timer refreshes the passcodes every thirty seconds.  
 
-The central area of the window is the list of accounts you have stored in your vault. Each row displays the name of the website and the email address or username that identifies you on that site. On the right side of the display is a button with the time-based one-time password (TOTP) in blue. Clicking on the passcode copies it to the clipboard.
+The central area of the window is the list of accounts you have stored in your vault. Each row displays the name of the website and the email address or username that identifies you on that site. On the right side of the display is a button with the time-based one-time password (TOTP) in blue. Clicking on the passcode copies it to the clipboard.  The pencil icon is opens an edit account dialog.
 
 #### 2.4 Menu structure
 
@@ -116,7 +116,8 @@ A new account is created on the Add Account dialog page.
   - **Secret Key**: Enter the secret key provided by the service provider. (E.g., LQNV 5JKC MWY2 TROB)
      This key is used to generate the passcodes you will use to authenticate with the website. 
      Notice that the Save button is disabled until all three fields are completed.  
- 
+ ![Add Account Form filled](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/AddAccountForm-filled.png)  
+
 6. Another option is to scan the QR code from an image in a file that you have obtained from some external source.
   This is achieved by clicking the radio button for "File" and then clicking "Scan QR code". 
   A file chooser dialog will appear from which you can select the image file.
@@ -134,9 +135,9 @@ During the login process a website will prompt you for a verification code.
 EasyAuth generates a verification code for you automatically so all you have to do is paste it into the website form. 
 
 ### Step-by-Step Instructions
-1. On the main window locate the account for the website requesting verification. (The search field can be used for finding a desired account.)
+1. On the main window locate the account for the website requesting verification. (The search field can be used for finding a desired account.)  The TOTP code is the 6-digit number on the right side of the row.  
+![TOTP-code](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/TOTP-code.png)   
 2. Click the 6-digit TOTP code to copy it to the clipboard. A brief popup will announce "Copied" to acknowledge the operation.
-![TOTP-code](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/TOTP-code.png)  
 3. Return to the website verification form and paste the six-digit code into the verification field.  That's all there is to it. 
 4. If you are delayed in completing the copy-and-paste operation the 30-second activation period may expire and the website will decline to verify you. Simply click the next TOTP code that appears in the main window and try again.
 
