@@ -160,7 +160,7 @@ However, should you desire to customize the account info, this dialog provides t
    - Update the following fields as needed:
 
      - **Provider**: Enter the new name of the website or service provider.  
-     - **Label**: Enter the new label for the account. This is usually your username or email address associated with the account.
+     - **User**: Enter the new label for the account. This is usually your username or email address associated with the account.
      - **Secret Key**: Enter the secret key provided by the website.
    - The "Lookup" button displays a dialog that lists known providers of two-factor authentication.  Selecting an item from this list assures that the spelling of the provider name is correct and the corresponding favorite icon will be displayed. 
 
