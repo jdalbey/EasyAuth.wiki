@@ -6,8 +6,6 @@
 
 EasyAuth is a desktop application that helps you authenticate with a website or online service that uses two-factor authentication.  EasyAuth stores the secret keys that websites provide when you enroll in two-factor authentication and then generates the one-time passcodes that you use to verify your identity. 
 
-<!--Data flow diagram goes here -->
-
 Two-factor authentication has two phases:  
 
 1. Setup - enabling the use of secret keys
@@ -16,6 +14,9 @@ Two-factor authentication has two phases:
 EasyAuth helps with step 1 by scanning the QR code that website provides during setup and saving the secret key in an encrypted file called the "vault."  
 
 EasyAuth helps with step 2 by generating a time-base one-time passcode (TOTP) that you paste into the verification page during login.
+
+![EasyAuth Overview](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/EasyAuth_overview.jpg)  
+_Dataflow during authentication with EasyAuth_
 
 #### Warning
 As with any form of two-factor authentication, if the second-factor is compromised (e.g., your phone is lost or stolen) 
