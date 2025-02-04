@@ -381,7 +381,15 @@ Read more about Python [logging](https://docs.python.org/3/library/logging.html)
 
 `alt_id =` 
 
-The secret keys are encrypted using a unique machine id and thus a vault is tied to a particular machine.  If you move the vault file to a different device and run EasyAuth it won't be able to decrypt the secret keys.  This setting provides a way to specify an alternate id to the machine id.  An example use case might be if someone stores their vault on a Network Attached Storage device and accesses the vault from two different machines.  In this scenario the config file on the auxiliary device can set the `alt_id` setting to the machine id of the primary machine, so they can both access the vault.
+The secret keys are encrypted using a unique machine id and thus a vault is tied to a particular machine.
+If you move the vault file to a different device and run EasyAuth it won't be able to decrypt the secret keys.
+In most cases the preferred approach is to use the Export feature on one machine and then Import the file on the second device.
+However they are unusual situations where sharing a vault is preferred.
+An example use case might be if someone stores their vault on a Network Attached Storage device and accesses the vault from two different machines.
+This setting provides a way to specify an alternate id to the machine id.
+In this scenario the config file on the auxiliary device can set the `alt_id` setting to the machine id of the primary machine, so they can both access the vault.  
+  
+
 
 `win_data_dir = /home/<user>/AppData/Roaming/org.redpoint.EasyAuth/data`
 `linux_data_dir = /home/<user>/.var/app/org.redpoint.EasyAuth/data`
