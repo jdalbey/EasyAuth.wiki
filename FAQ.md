@@ -23,4 +23,8 @@ A: The reason to export is to transfer accounts to another device or application
 This is a process that doesn't take long and having to enter encryption keys would make the process more tedious and error-prone. Once the transfer is complete the exported file is no longer needed so it should be securely deleted (not just moved to the Trash).  
 
 ## Troubleshooting
-Common problems and solutions will appear here.
+Common problems and solutions.
+
+Q: I want to use EasyAuth on my laptop computer as well as my workstation.  How do I migrate my accounts?  
+A: Use the Export feature to create an external file that you transfer to your laptop.
+On the laptop use the Import feature to load the accounts into your vault.
