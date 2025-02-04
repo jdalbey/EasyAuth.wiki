@@ -57,11 +57,11 @@ Simply download a binary executable file from the Releases page.
 The first time you launch EasyAuth the application appears as shown here:
 ![MainWindow-empty](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/MainWindow-empty.png)  
 The message indicates that no accounts have been created.
-To create an account follow the brief instructions in the [Quick Start Guide](https://github.com/jdalbey/EasyAuth/blob/master/docs/Quick%20Start%20Guide.md) or see section 3.1 below - Adding a New Account.
+To create an account follow the brief instructions in the [Quick Start Guide](https://github.com/jdalbey/EasyAuth/blob/master/docs/Quick%20Start%20Guide.md) or see section 3.1 below - [Adding a New Account](https://github.com/jdalbey/EasyAuth/wiki/User-Manual#31-adding-a-new-account).
 
 #### 2.3 User Interface Overview
 
-When you launch EasyAuth the main window appears.  
+The EasyAuth main window looks like this:  
 ![Main window](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/Account-List.png)  
 At the top is the menu bar. 
 Below the menu bar is a toolbar with a button for adding an account, a search fields, and a countdown timer. The countdown timer refreshes the passcodes every thirty seconds.  
