@@ -1,4 +1,5 @@
-# EasyAuth User Manual
+# EasyAuth User Manual 
+version 0.3.0
 
 ## 1.0 Introduction
 
@@ -20,13 +21,17 @@ _Dataflow during authentication with EasyAuth_
 
 #### Warning
 As with any form of two-factor authentication, if the second-factor is compromised (e.g., your phone is lost or stolen) 
-you may lose access to your online accounts unless you have saved the recover codes you were issued initially. 
+you may lose access to your online entries unless you have saved the recover codes you were issued initially. 
 This software is issued with no guarantee.  There is a risk of data loss, including loss of your secret keys.
 
 
 #### 1.2 Key Features
 
-EasyAuth simplifies two-factor authentication in two ways.  During setup EasyAuth automatically scans the QR code and retrieves the secret key.  It's not necessary to use your phone's camera to manually scan the QR code.  During authentication you simply click the TOTP to copy it and then paste it into the website. You don't have to get out your phone to read a text message or check your email for a verification code. Quick and hassle-free. 
+EasyAuth simplifies two-factor authentication in two ways.
+During setup EasyAuth automatically scans the QR code and retrieves the secret key.
+It's not necessary to use your phone's camera to scan the QR code,
+EasyAuth can automatically find the QR code in your browser window.
+During authentication you simply click the TOTP to copy it and then paste it into the website. You don't have to get out your phone to read a text message or check your email for a verification code. Quick and hassle-free. 
 
  - Stores your secret keys encrypted in a vault on your local machine (doesn't rely on third-party cloud services).
  - Automatically finds QR codes displayed on the screen.  No need to scan QR codes with your phone.
@@ -44,8 +49,8 @@ EasyAuth simplifies two-factor authentication in two ways.  During setup EasyAut
 
 #### 1.3 System Requirements
 
-1. Linux OS
-2. Python 3.5+
+1. Linux or Windows OS  (tested on Linux Mint and Windows 10)
+2. 3.8 <= Python < 3.13
 
 ## 2.0 Getting Started
 
@@ -57,31 +62,46 @@ Simply download a binary executable file from the Releases page.
 
 The first time you launch EasyAuth the application appears as shown here:
 ![MainWindow-empty](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/MainWindow-empty.png)  
-The message indicates that no accounts have been created.
-To create an account follow the brief instructions in the [Quick Start Guide](https://github.com/jdalbey/EasyAuth/blob/master/docs/Quick%20Start%20Guide.md) or see section 3.1 below - [Adding a New Account](https://github.com/jdalbey/EasyAuth/wiki/User-Manual#31-adding-a-new-account).
+The message indicates that no entries have been created.
+To create an entry follow the brief instructions in 
+the [Quick Start Guide](https://github.com/jdalbey/EasyAuth/blob/master/docs/Quick%20Start%20Guide.md) 
+or see section 3.1 below - [Storing a secret key](https://github.com/jdalbey/EasyAuth/wiki/User-Manual#31-storing-a-secret-key).
 
 #### 2.3 User Interface Overview
 
 The EasyAuth main window looks like this:  
 ![Main window](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/Account-List.png)  
 At the top is the menu bar. 
-Below the menu bar is a toolbar with a button for adding an account, a search fields, and a countdown timer. The countdown timer refreshes the passcodes every thirty seconds.  
+Below the menu bar is a toolbar with a button for scanning a QR code, a search fields, and a countdown timer. The countdown timer refreshes the passcodes every thirty seconds.  
 
-The central area of the window is the list of accounts you have stored in your vault. Each row displays the name of the website and the email address or username that identifies you on that site. On the right side of the display is a button with the time-based one-time password (TOTP) in blue. Clicking on the passcode copies it to the clipboard.  The pencil icon is opens an edit account dialog.
+The central area of the window is the list of entries in your vault.
+Each row displays the name of the website and the email address or username that identifies you on that site.
+On the right side of the display is a button with the time-based one-time password (TOTP) in blue.
+Clicking on the passcode copies it to the clipboard.
 
 #### 2.4 Menu structure
 
 2.4.1 File menu
 
-- Add Account - Create a new entry in your vault.
+- New Vault Entry - Create a new entry in your vault.  There are three submenus:
+  1. Scan QR code - Automatically locates a QR code on the display screen and uses it to create a new vault entry.
+  2. Open QR image file - Displays a file chooser dialog for you to select an image file that contains a QR code.
+  3. Enter manually - Opens a dialog with a form in which you enter the data supplied by the website.
 - Export / Import - Export your vault to a plain-text file or import a file into your vault.
 - Preferences - Customize certain features of EasyAuth to suit your preferred workflow.
 
 2.4.1 Tools menu
+The Tools menu provides several features that are useful utilities.
 
-- Reorder accounts - Drag and drop items in your list of accounts to customize the order in which they are displayed.
+- Reorder vault entries - Drag and drop items in your list of entries to customize the order in which they are displayed.
 
-- Sort accounts - Organize the list of accounts by a predefined ordering: alphabetical, recently used, or usage count.
+- Sort entries - Organize the list of entries by a predefined ordering: alphabetical, recently used, or usage count.
+
+- Provider search - Search or browse a list of known 2FA providers.
+This feature is not used during a normal workflow but is available as a reference.
+It displays a list of many common 2FA providers and their favorite icon.
+Selecting an item copies it to the clipboard from where it can be pasted into the Provider name field in the Add Vault
+Entry dialog. 
 
 2.4.2 Help Menu
 
@@ -91,136 +111,165 @@ The central area of the window is the list of accounts you have stored in your v
 
 
 
-## 3.1 Adding a New Account
+## 3.1 Setting up two-factor authentication (2FA)
+                                                                                                            
+When setting up two-factor authentication a website will provide a secret key that gets stored in your vault.
 
-An "account" is the information used to authenticate you with an online service (i.e., website).
-An account is comprised of three items:
-1. A secret key provided during the setup process on the website. 
-2. The name of the online service that is authenticated with ("the provider")
-3. A label to aid in remembering which login this account is associated with.  Usually the label is the username or 
-email address that you login with.  
+### 3.1.1 Scan a QR code
+During the setup process most websites display a QR code that contains the secret key.
+The easiest way to store the secret key is to let EasyAuth scan the QR code.
+In the EasyAuth main window, click the "Scan QR code" button (or use the keyboard shortcut, Alt+S).
+(If your vault is empty EasyAuth will prompt for permission to scan the code from your screen.)
+If the QR code is visible on the screen EasyAuth will find it
+and create a new vault entry.
+A brief notification popup will be displayed with the message "QR code found!"  
+![QR code found](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/QR-code-found.png)  
+The new vault entry will appear at the top of the list in the main window.
+Each entry in the vault appears on a separate row that displays:
+1. Provider name (website or online service)
+2. Username or email address that identifies you on the website.  (This field is not required for verification but
+is simply an aid in remembering which login this entry is associated with.)
+3. The one-time passcode (TOTP) for verifying your identity. 
 
-A new account is created on the Add Account dialog page.
 
-### Step-by-Step Instructions
+### 3.1.2 Open QR image file
+Another way to create a vault entry is to read a QR code from an image file.
+This is most useful when transferring a secret key from another authenticator app.
+After taking a photo of the QR code on another device you can transfer the photo to your desktop.
+EasyAuth can open the photo and read the QR code. 
+From the File menu choose "New Vault Entry > Open QR image".
+A file chooser dialog appears from which you can select the desired image file to be opened.
+The QR code will be read and a new vault entry created as described in the previous section.
 
-1. In the main window, click on the "Add Account" button (or use the keyboard shortcut, Alt+A).  There is also an "Add Account" option under the File menu.
-2. The Add Account Dialog will appear.
-![Add Account Form](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/AddAccountForm.png)  
-3. The easiest way to proceed is to have the application fill in the fields automatically from a QR code. Open your web browser to the website 2FA setup page that presents a QR code.
-4. In EasyAuth, click the "Scan QR code" button. If the QR code is visible on the screen EasyAuth will find it and fill in the form fields. A brief notification popup will be displayed with the message "QR code found!"  <insert image>
-5. In the rare situation that you don't have a QR code the form fields can be filled manually. 
+### 3.1.3 Enter manually
+A new vault entry can be created by manually entering the shared secret key into a form.
 
-  - **Provider**: Enter the name of the website or online service provider (e.g., Google, GitHub).  
-  - **User**: Enter a label for the account. This is usually your username or email associated with the account.  
+#### Step-by-Step Instructions
+
+1. In the main menu, select "File > New Vault Entry > Enter manually" (or use the keyboard shortcut, Alt+A).
+2. The Add Vault Entry dialog will appear.
+3. Complete the three fields in the dialog form:
+  - **Provider**: Enter the name of the website or online service provider (e.g., Google, GitHub). This field provides
+an autocomplete feature to aid in locating the provider name. When enough characters are present to uniquely
+identify the provider you can press the tab key to complete the field and move to the next one. 
+  - **User**: Enter a label for the entry. This is usually your username or email associated with the entry.  
      If you have multiple logins on the same website this field distinguishes between them.  
   - **Secret Key**: Enter the secret key provided by the service provider. (E.g., LQNV 5JKC MWY2 TROB)
      This key is used to generate the passcodes you will use to authenticate with the website. 
      Notice that the Save button is disabled until all three fields are completed.  
- ![Add Account Form filled](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/AddAccountForm-filled.png)  
+ ![Add Vault Entry](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/AddVaultEntry.png)  
+4. Click the Save button. 
 
-6. Another option is to scan the QR code from an image in a file that you have obtained from some external source.
-  This is achieved by clicking the radio button for "File" and then clicking "Scan QR code". 
-  A file chooser dialog will appear from which you can select the image file.
-7. Click the Add button. The account will be created and the dialog will close. 
-  In the main window the new account information is displayed at the top of the list. 
-  The provider and user fields are shown on the left and on the right is the TOTP code. 
-  <insert image>
+The vault entry will be created and the dialog will close. 
+In the main window the new vault entry is displayed at the top of the list. 
+The provider and user fields are shown on the left and on the right is the TOTP code. 
+<insert image>
 
-### Tips
+### 3.1.4 Completing setup
+1. Click the 6-digit TOTP code to copy it to the clipboard. (Note the seconds timer indicates how much time remains 
+for the displayed TOTP to be active. When the timer reaches zero a new TOTP is automatically generated.)
+2. Complete the setup process on the website by pasting the TOTP code into the verify field in your browser.  The website
+will authenticate you and confirm that 2FA has been enabled.
+     
 
-- **Copy and Paste**: If for some reason the QR code doesn't scan correctly you can copy the secret key from the service provider and paste it into the Secret Key field.
+## 3.2 Verification with EasyAuth
+EasyAuth makes the process of authenticating yourself to a website fast and easy. 
+When you login to a website you will provide your username and password as usual, and then 
+you will be prompted for a verification code.
+<insert image>
 
-## 3.2 Verification with the TOTP code
-During the login process a website will prompt you for a verification code. 
-EasyAuth generates a verification code for you automatically so all you have to do is paste it into the website form. 
-
-### Step-by-Step Instructions
-1. On the main window locate the account for the website requesting verification. (The search field can be used for finding a desired account.)  The TOTP code is the 6-digit number on the right side of the row.  
+#### Step-by-Step Instructions
+1. Open EasyAuth and in the main window locate the entry for the website requesting verification.
+(The search field can be used for finding a desired entry.)
+The TOTP code is the 6-digit number on the right side of the row.  
 ![TOTP-code](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/TOTP-code.png)   
 2. Click the 6-digit TOTP code to copy it to the clipboard. A brief popup will announce "Copied" to acknowledge the operation.
-3. Return to the website verification form and paste the six-digit code into the verification field.  That's all there is to it. 
-4. If you are delayed in completing the copy-and-paste operation the 30-second activation period may expire and the website will decline to verify you. Simply click the next TOTP code that appears in the main window and try again.
+3. Return to the website verification form and paste the six-digit code into the verification field.  That's all there is to it.
+The website will authenticate you and finish the login process.
+4. If you are delayed in completing the copy-and-paste operation the 30-second activation period may expire and the 
+website will decline to verify you. Simply click the next TOTP code that appears in the main window and try again.
 
-## 4.1 Editing an Existing Account
+## 4.1 Editing an Existing Vault Entry
 
-Editing an existing account in EasyAuth allows you to update the details of an account, such as the provider, user, and secret key. 
-In most cases this option is not needed as the information obtained from the QR code during account creation is the most accurate and reliable. 
-However, should you desire to customize the account info, this dialog provides the mechanism for updating account info.
+It's possible to modify a vault entry to update the details for the provider or user. 
+In most cases this option is not needed as the information obtained from the QR code during entry creation is the most accurate and reliable. 
+However, should you desire to customize your vault entry, this dialog provides the mechanism for doing so.
 
-### Step-by-Step Instructions
+#### Step-by-Step Instructions
 
-1. **Open the Edit Account Dialog**:
-   
-   - In the main window, locate the account you want to edit.
-   - Click the pencil icon <image here> next to the account. The Edit Account Dialog will appear.  
-![Edit Account Form](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/EditAccountDialog.png)  
-   
-2. **Update Account Details**:
-   - The Edit Account Dialog will display the current details of the account.
-   - Update the following fields as needed:
+1. **Viewing a vault entry**: 
+   - In the main window, locate the entry you want to edit.
+   - Note the provider name is underlined, indicating it can be clicked. When the mouse hovers over the provider name
+the name turns color and the mouse cursor becomes a hand.
+   - Click the provider name and the View Vault Entry dialog will appear.  
+![View Vault Entry Form](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/ViewVaultEntry.png)
+2. **Update Details**:
+   - Click the "Edit" button.  The editable fields become enabled and the dialog title changes to "Edit Vault Entry"
+   - Two fields can be modified:
+     - **Provider**: Enter the desired name of the website or service provider. 
+     - **User**: Enter the desired identifier for the entry. This is usually your username or email address associated with the entry.
 
-     - **Provider**: Enter the new name of the website or service provider.  
-     - **User**: Enter the new label for the account. This is usually your username or email address associated with the account.
-     - **Secret Key**: Enter the secret key provided by the website.
-   - The "Lookup" button displays a dialog that lists known providers of two-factor authentication.  Selecting an item from this list assures that the spelling of the provider name is correct and the corresponding favorite icon will be displayed. 
-
-3. **Save Changes**:
+4. **Save Changes**:
 
    - Once you have updated the necessary details, click the "Save" button.
    - The changes will be saved, and the dialog will close.
+   - After saving, the updated entry will appear in the list in the main window.
 
-   - After saving, the updated account will appear in the list of accounts in the main window.
+5. **Entry Details**: 
 
-4. **Account Details**: 
+   The lower portion of the dialog displays details about the entry.
 
-   The lower portion of the Edit Account dialog displays details about the account.
+   - Last Used: The date and time when the TOTP code was copied to the clipboard.
+   - Usage Count: The number of times the TOTP code has been used.
+   - "Show QR code" button will reveal the QR code for this entry which can be used to import this entry into another application.  
+![ShowQRcode](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/ShowQRcode.png)
 
-   - Last Used: The date the last time you used a TOTP for the account.
-   - Usage Count: The number of times you used a TOTP for the account.
-   - Reveal QR code:  This button displays the QR code for the information in the account.  This QR code can be scanned for importing the account into another application.
+## 4.2 Deleting an entry from the vault
 
-## 4.2 Deleting an Account
+Deleting an entry removes the secret key from your vault. 
+This action is not reversible should be used with caution.
+When you delete the entry you lose the secret key from which TOTP codes are generated and 
+you lose the ability to authenticate with the website.
+**You will no longer be able to login to the site**.
+The only way to regain access to the website will be to use a recover code that was provided when you 
+enabled two-factor authentication.
+EasyAuth does not store recover codes.
+It's your responsibility to save recover codes in a secure location. 
 
-Deleting an account in EasyAuth removes the account from your vault. 
-This action is not reversible should be used with caution.  When you delete the account you lose the secret key from which TOTP codes are generated and you lose the ability to authenticate with the website.  **You will no longer be able to login to the site**.  The only way to regain access to the website will be to use a recover code that was provided when you enabled two-factor authentication.  EasyAuth does not store recover codes.  It's your responsibility to save recover codes in a secure location. 
+#### Step-by-Step Instructions
 
-### Step-by-Step Instructions
-
-1. **Open the Edit Account Dialog**:
-   - In the main window, locate the account you want to delete.
-   - Click the "Edit" button next to the account. This will open the Edit Account Dialog.
-2. **Delete the Account**:
-   - In the Edit Account Dialog, click the "Delete" button.
-   - A confirmation dialog will appear, asking you to confirm the deletion.
-3. **Confirm Deletion**:
-   - If you are sure you want to delete the account, click "Yes" in the confirmation dialog.
-   - The account will be deleted, and the dialog will close.
-   
-   - After deleting, the account no longer appears in the list of accounts in the main window.
+1. In the main window, locate the entry you want to delete.
+2. Click the Provider name. This will open the View Vault Entry dialog. 
+3. Click the "Edit" button, which will enable the "Delete" button. Click the "Delete" button.
+4. A confirmation dialog will appear, asking you to confirm the deletion.
+![confirm delete](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/ConfirmDelete.png)
+5. If you are certain you are deleting the proper entry, click "Yes" in the confirmation dialog.
+6. The entry will be deleted, and the dialog will close. 
+After deleting, the entry no longer appears in the list in the main window.
 
 ### Tips
 
-- **Backup**: Before deleting an account, consider making a backup of the account details by using the Export feature or by saving the QR code.
-- **Confirmation**: Always double-check the account details before confirming the deletion to avoid accidental removal of the wrong account.
+- **Backup**: Before deleting an entry, consider making a backup of the entry details by using the Export feature or by saving the QR code.
+- **Confirmation**: Always double-check the entry details before confirming the deletion to avoid accidental removal of the wrong entry.
 
 
-## 5.1 Exporting Accounts
+## 5.1 Exporting the Vault
 
-Exporting accounts in EasyAuth allows you to create a backup of your account details in a file. 
-This file can be used to restore your accounts later or transfer them to another device.
-Be aware that when exporting your accounts your secret keys will be exported in plain-text (not encrypted).
+Exporting the vault in EasyAuth allows you to create a backup of your entry details in a file. 
+This file can be used to restore your entries later or transfer them to another device.
+Be aware that when exporting your entries your secret keys will be exported in plain-text (not encrypted).
 You should take appropriate precautions to secure the exported files.
 
-### Step-by-Step Instructions
+#### Step-by-Step Instructions
 
 1. **Open the Export Dialog**:
    - In the main window, navigate to the "File" menu.
    - Select "Export/Import" from the dropdown menu. This will open the Export/Import Dialog.
+![Export dialog image](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/ExportDialog.png)
 2. **Choose Export Format**:
    - In the Export Dialog, you will be prompted to choose the export format. EasyAuth supports the following formats:
-     - **JSON**: Exports the accounts in JSON format. 
-     - **URI**: Exports the accounts as URIs.  This is the format used by FreeOTP+ and other authenticators.
+     - **JSON**: Exports the entries in JSON format.  
+     - **URI**: Exports the entries as URIs.  This is the format used by FreeOTP+ and other authenticators.
 3. **Select Export Location**:
    - Click the "Choose export file" button to choose the location where you want to save the export file.
    - A file chooser dialog will open.
@@ -229,18 +278,18 @@ You should take appropriate precautions to secure the exported files.
    - Once the export is complete, an acknowledgement message will appear. Click OK to return to the main window.
 4. **(Optional) Verify Export**:
    - Navigate to the directory where you saved the export file.
-   - Verify that the file has been created and contains the expected account details.
+   - Verify that the file has been created and contains the expected entry details.
 
 ### Tips
 
-- **Regular Backups**: Regularly export your accounts to ensure you have an up-to-date backup.
-- **Secure Storage**: Store the export file in a secure location to protect your account details.
+- **Regular Backups**: Regularly export your entries to ensure you have an up-to-date backup.
+- **Secure Storage**: Store the export file in a secure location to protect your entry details.
 
-## 5.2 Importing Accounts
+## 5.2 Importing items into the Vault
 
-Importing accounts in EasyAuth allows you to restore account details from a previously exported file. 
-This is useful for recovering accounts or migrating them from a different device.
-Caution: **Import will overwrite your current vault.**
+Importing entries in EasyAuth allows you to restore entry details from a previously exported file. 
+This is useful for recovering entries or migrating them from a different device.
+Caution: **Import will overwrite your current vault and your current vault entries will be lost.**
 
 ### Step-by-Step Instructions
 
@@ -252,21 +301,21 @@ Caution: **Import will overwrite your current vault.**
    - A file chooser dialog will open.
    - Navigate to the directory containing the import file and select it.
    - Click "Open"
-3. **Preview Imported Accounts**:
+3. **Preview Imported Items**:
    - A confirmation message will appear with a warning message: "Import will overwrite your current vault."
-   - The message includes a preview of the accounts to be imported.
-   - Review the account details to ensure the represent the desired accounts to be imported.
-4. **Import Accounts**:
+   - The message includes a preview of the entries to be imported.
+   - Review the entry details to ensure they represent the desired entries to be imported.
+4. **Start Import**:
    - Click "Yes" to start the import process.
    - Once the export is complete, an acknowledgement message will appear. Click OK to return to the main window.
 5. **(Optional) Verify Import**:
-   - The imported accounts should now appear in the list of accounts in the main window.
-   - Verify that the account details have been restored correctly.
+   - The imported entries should now appear in the list of entries in the main window.
+   - Verify that the entry details have been restored correctly.
 
 ### Tips
 
 - **Check File Format**: Ensure that the import file is in the correct format (JSON or URI) supported by EasyAuth.
-- **Backup Before Importing**: Consider exporting your current accounts before importing new ones to avoid data loss.
+- **Backup Before Importing**: Consider exporting your current entries before importing new ones to avoid data loss.
 
 ## 6.0 Using Preferences
 
@@ -276,6 +325,7 @@ The Preferences Dialog allows you to customize various aspects of EasyAuth's beh
 1. **Open the Preferences Dialog**:
    - In the main window, navigate to the "File" menu.
    - Select "Preferences" from the dropdown menu. This will open the Preferences Dialog.
+![Preferences dialog image](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/PreferencesDialog.png)
 2. **Select desired preferences**:
    - Turn on a preference by checking the checkbox next to an item, or turn it off by unchecking the checkbox.
    - Click "Apply" to apply the settings immediately without closing the dialog.
@@ -283,18 +333,21 @@ The Preferences Dialog allows you to customize various aspects of EasyAuth's beh
    - The "Restore Defaults" button will reset the preferences to their original settings.
    
 ### Preference Descriptions
-   - Add Account scans for QR code automatically. (Default)   
-When the Add Account function is initiated it will scan for any visible QR code before presenting the dialog.
-If a QR code is found the Add Account dialog will open with the form fields completed with the information from 
-the QR code. 
-   - Animate typing during auto form fill. (Default)  
-Show an animation of data being typed into the fields during filling the Add Account form.
-The duration of the animation is just two seconds and serves as visual
-feedback that the QR code was discovered and scanned correctly.
    - Display provider favicons. (Default)  
-The account list in the main window will include the favorite icon for each provider
+The entry list in the main window will include the favorite icon for each provider
 (or a single initial if the provider is not found in the provider list.)
 Displaying the icons makes it easier to identify providers.
+   - Secret key initially hidden when dialog opens  
+This preference displays dots in the "Secret Key" field when the View Vault Details dialog opens. 
+   - Allowed to scan screen for QR code  
+Gives permission to EasyAuth to scan the display for QR code which is the fastest and simplest way to store secret keys in the vault.
+Revoking this permission will require manually entering the secret key which is tedious and error-prone.
+   - Hide window during QR code scan  
+The EasyAuth window will momentarily disappear during QR code scan in order to reveal a QR code that may be partially
+obscured by EasyAuth itself.
+   - Minimize application after TOTP copy to clipboard  
+Once a TOTP has been copied to the clipboard a typical workflow no longer needs EasyAuth to be displayed.
+This preference will minimize EasyAuth so you can proceed with logging in.
    - Theme.  
 Theme determines the color scheme used for the appearance of the user interface, light or dark.
 Light is the default, with dark text on a light background.
@@ -306,12 +359,14 @@ The dark option presents light text on a dark background.
 
 EasyAuth manages two external files:
 
-* the "vault":  user accounts information.
+* the "vault":  the stored secret keys and associated information.
 * configuration file: preference settings
 
 #### The Vault
 
-The user accounts information is stored in a JSON formatted file.  All the data is in plain-text except for the secret key which is encrypted.  An example entry might look like this:
+The vault is stored in a JSON formatted file.
+All the data is in plain-text except for the secret key which is encrypted.
+An example entry might look like this:
 
 ```
   {
@@ -321,7 +376,8 @@ The user accounts information is stored in a JSON formatted file.  All the data 
 0Bsq9rW3vi3OK7ZWP72cIEIfPHruW8NIEC81OVuZRwxa3eZJM2NprU=",
     "last_used": "2025-01-26 14:48:41",
     "used_frequency": 2,
-    "favorite": false
+    "favorite": false,
+    "icon": null
   }
 ```
 
@@ -331,7 +387,7 @@ The default location for the vault is revealed in the About box.  On Linux the d
 
 It is possible to specify an alternate location by changing a value in the config file (see below)
 
-The Export function decrypts the secret key and the exported file stores all fields as plain-text.
+The Export function decrypts the secret keys and the exported file stores all fields as plain-text.
 
 #### Configuration File
 
@@ -339,19 +395,17 @@ The user's preference settings are saved in a config file that uses standard .in
 
 ```
 [Settings]
-auto_find_qr = True
-minimize_after_copy = False
-minimize_during_qr_search = False
-animate_form_fill = True
 display_favicons = True
 secret_key_hidden = False
+scan_permission = False
+minimize_after_copy = False
+minimize_during_qr_search = False
 language = English
-smart_filtering = False
 theme_name = light
 
 [System]
 alt_id = 
-win_data_dir = /home/jdalbey/AppData/Roaming/org.redpoint.EasyAuth/data
+win_data_dir = /home/jdalbey/Roaming/org.redpoint.EasyAuth/data
 linux_data_dir = /home/jdalbey/.var/app/org.redpoint.EasyAuth/data
 log_level = 20
 ```
@@ -360,9 +414,8 @@ The default location for the config file is:  `~/.config/EasyAuth/config.ini`
 
 During startup EasyAuth looks for the config file in the default location and if it isn't found will create it with default settings.
 
-The config file has two sections: 'Settings' is for settings the user can manager via the Preferences dialog. 'System' are "hidden" settings that are not available in the Preferences dialog but can be modified by advanced users via a text editor. 
-
-Not all of the user settings have been implemented as working features in version 0.1.
+The config file has two sections: 'Settings' is for settings the user can manager via the Preferences dialog.
+'System' are "hidden" settings that are not available in the Preferences dialog but can be modified by advanced users via a text editor. 
 
 Hidden settings should be modified with caution as mis-configuration may cause the application to fail.
 
@@ -412,5 +465,6 @@ options:
                         location.
 ```
 
-Advanced users may want to sometimes use EasyAuth with different settings.  By specifying an alternate config file on the command line the application can be started with customized settings.
+Advanced users may want to sometimes use EasyAuth with different settings.
+By specifying an alternate config file on the command line the application can be started with customized settings.
 
