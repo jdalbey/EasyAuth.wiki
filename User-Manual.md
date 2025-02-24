@@ -65,7 +65,7 @@ The first time you launch EasyAuth the application appears as shown here:
 The message indicates that no entries have been created.
 To create an entry follow the brief instructions in 
 the [Quick Start Guide](https://github.com/jdalbey/EasyAuth/blob/master/docs/Quick%20Start%20Guide.md) 
-or see section 3.1 below - [Storing a secret key](https://github.com/jdalbey/EasyAuth/wiki/User-Manual#31-storing-a-secret-key).
+or see section 3.1 below - [Storing a secret key](https://github.com/jdalbey/EasyAuth/wiki/User-Manual#31-setting-up-two-factor-authentication-2fa).
 
 #### 2.3 User Interface Overview
 
@@ -405,8 +405,8 @@ theme_name = light
 
 [System]
 alt_id = 
-win_data_dir = /home/jdalbey/Roaming/org.redpoint.EasyAuth/data
-linux_data_dir = /home/jdalbey/.var/app/org.redpoint.EasyAuth/data
+win_data_dir = /home/<user>/Roaming/org.redpoint.EasyAuth/data
+linux_data_dir = /home/<user>/.var/app/org.redpoint.EasyAuth/data
 log_level = 20
 ```
 
