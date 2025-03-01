@@ -1,8 +1,8 @@
 ## Installation
 Questions about System Requirements and Installation.  
 
-Q: Where can I find a download for my operating system?
-A: Look on this Releases](https://github.com/jdalbey/EasyAuth/releases/latest) page for the latest release and look for "Available Binaries".
+Q: Where can I find a download for my operating system?  
+A: Look on this [Releases](https://github.com/jdalbey/EasyAuth/releases/latest) page for the latest release and look for "Available Binaries".
 
 ## Usage
 Questions about using EasyAuth.  
