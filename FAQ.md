@@ -33,9 +33,10 @@ Q: Where can I learn more about Time-based One-time Passwords (TOTP)?
 A: There are numerous articles on the web. [This one](https://www.freecodecamp.org/news/how-time-based-one-time-passwords-work-and-why-you-should-use-them-in-your-app-fdd2b9ed43c3/) is pretty good.  
 
 Q: How does EasyAuth protect my personal data?  
-A: EasyAuth gathers no data of any kind from users.
-EasyAuth runs on your computer not on some cloud service. The vault remains on your computer.
-In addition, EasyAuth has no advertising. 
+A: EasyAuth gathers no personal data from users.
+The information entered into the vault remains on your computer.
+EasyAuth runs on your computer not on some cloud service.
+In addition, EasyAuth has no advertising.
  
 ## Troubleshooting
 Common problems and solutions.
