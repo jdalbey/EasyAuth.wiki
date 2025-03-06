@@ -44,3 +44,7 @@ Common problems and solutions.
 Q: I want to use EasyAuth on my laptop computer as well as my workstation.  How do I migrate my accounts?  
 A: Use the Export feature to create an external file that you transfer to your laptop.
 On the laptop use the Import feature to load the accounts into your vault.
+  
+Q: When I run EasyAuth on Linux I get this error message:  
+`[PYI-5985:ERROR] Failed to load Python shared library '/tmp/_MEI5pJSlP/libpython3.10.so.1.0': dlopen: /lib/x86_64-linux-gnu/libm.so.6: version 'GLIBC_2.35' not found (required by /tmp/_MEI5pJSlP/libpython3.10.so.1.0)`  
+A: The best answer I have at the moment is that you are using an older Linux kernel than what EasyAuth was created on.  Until I find a better solution, it seems like upgrading the GLIBC library or the kernel itself may fix the problem.  
