@@ -419,19 +419,22 @@ The config file has two sections: 'Settings' is for settings the user can manage
 
 Hidden settings should be modified with caution as mis-configuration may cause the application to fail.
 
+##### Log Level
+
 `log_level = 20`
 
-The setting describes the logging level for output of log messages.
+The setting describes the logging level for output of log messages. There are four choices: 10,20,30,40.
 
 ```
-DEBUG = 10
-INFO = 20
-WARNING = 30
-ERROR = 40
+10 = DEBUG
+20 = INFO
+30 = WARNING
+40 = ERROR
 ```
 
 Read more about Python [logging](https://docs.python.org/3/library/logging.html).
 
+##### Alt ID
 `alt_id =` 
 
 The secret keys are encrypted using a unique machine id and thus a vault is tied to a particular machine.
@@ -440,12 +443,17 @@ In most cases the preferred approach is to use the Export feature on one machine
 However they are unusual situations where sharing a vault is preferred.
 An example use case might be if someone stores their vault on a Network Attached Storage device and accesses the vault from two different machines.
 This setting provides a way to specify an alternate id to the machine id.
-In this scenario the config file on the auxiliary device can set the `alt_id` setting to the machine id of the primary machine, so they can both access the vault.  
+In this scenario the config file on the auxiliary device can set the `alt_id` setting to the machine id of the primary machine, so they can both access the vault.    
+To find your machine id, open a python console and enter:
+```
+import machineid  
+print (machineid.id())
+```
   
+##### Vault location
 
-
-`win_data_dir = /home/<user>/AppData/Roaming/org.redpoint.EasyAuth/data`
-`linux_data_dir = /home/<user>/.var/app/org.redpoint.EasyAuth/data`
+`win_data_dir = /home/<user>/AppData/Roaming/org.redpoint.EasyAuth/data`  
+`linux_data_dir = /home/<user>/.var/app/org.redpoint.EasyAuth/data`  
 These settings specify the vault location on Windows and Linux, respectively.  Modify this setting if it is desirable to save the vault in another location.
 
 ### 7.2 Command line parameters
