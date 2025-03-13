@@ -456,6 +456,10 @@ print (machineid.id())
 `linux_data_dir = /home/<user>/.var/app/org.redpoint.EasyAuth/data`  
 These settings specify the vault location on Windows and Linux, respectively.  Modify this setting if it is desirable to save the vault in another location.
 
+#### Window Config File
+The application main window position and size are saved in a separate file when the application closes so it can be opened in the same place on next launch.  This file is named `window.conf` and located in the EasyAuth config folder `~/.config/EasyAuth`.
+
+
 ### 7.2 Command line parameters
 
 ```
