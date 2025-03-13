@@ -16,8 +16,20 @@ EasyAuth helps with step 1 by scanning the QR code that website provides during 
 
 EasyAuth helps with step 2 by generating a time-base one-time passcode (TOTP) that you paste into the verification page during login.
 
-![EasyAuth Overview](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/EasyAuth_overview.jpg)  
-_Dataflow during authentication with EasyAuth_
+![EasyAuth Overview](https://github.com/jdalbey/EasyAuth/blob/master/docs/assets/EasyAuth_DFD.png)  
+
+This illustration shows the interaction between EasyAuth and the website.    
+
+During Setup of 2FA:
+ 1. The website setup 2FA page shows a QR code.  
+ 2. The user clicks "Scan QR code" and EasyAuth finds the QR code and extracts the secret key.  
+ 3. The secret key is stored in the vault.  
+
+During Login:
+ 1. EasyAuth retrieves the secret key from the vault.
+ 2. A time-based one-time passcode (TOTP) is generated.
+ 3. The user clicks on the TOTP which copies it to the clipboard.
+ 4. The user pastes the TOTP into the login verification page.  
 
 #### Warning
 As with any form of two-factor authentication, if the second-factor is compromised (e.g., your phone is lost or stolen) 
