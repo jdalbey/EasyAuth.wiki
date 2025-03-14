@@ -1,5 +1,5 @@
 # EasyAuth User Manual 
-version 0.3.0
+version 0.3.3
 
 ## 1.0 Introduction
 
@@ -301,7 +301,8 @@ You should take appropriate precautions to secure the exported files.
 
 Importing entries in EasyAuth allows you to restore entry details from a previously exported file. 
 This is useful for recovering entries or migrating them from a different device.
-Caution: **Import will overwrite your current vault and your current vault entries will be lost.**
+Note: **Import will merge items from the selected file into your current vault.
+Duplicates will be ignored and conflicts flagged with an exclamation point.**
 
 ### Step-by-Step Instructions
 
@@ -314,7 +315,7 @@ Caution: **Import will overwrite your current vault and your current vault entri
    - Navigate to the directory containing the import file and select it.
    - Click "Open"
 3. **Preview Imported Items**:
-   - A confirmation message will appear with a warning message: "Import will overwrite your current vault."
+   - A confirmation message will appear with a information message: "Import will merge these items with your current vault."
    - The message includes a preview of the entries to be imported.
    - Review the entry details to ensure they represent the desired entries to be imported.
 4. **Start Import**:
@@ -323,6 +324,8 @@ Caution: **Import will overwrite your current vault and your current vault entri
 5. **(Optional) Verify Import**:
    - The imported entries should now appear in the list of entries in the main window.
    - Verify that the entry details have been restored correctly.
+   - A merge conflict can occur if an entry has the same provider and user but a different secret key.
+In this case both items appear in the vault with the merged item displaying an exclamation point after the provider name.
 
 ### Tips
 
