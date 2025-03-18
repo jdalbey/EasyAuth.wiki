@@ -15,7 +15,8 @@
  -   [FAQ](https://github.com/jdalbey/EasyAuth/wiki/FAQ#Troubleshooting) Frequently Asked Questions
 
 ### Videos
- -   [Demo Video](https://youtu.be/EwcvA4PUlV0) A two-minute introduction that covers the basics of using EasyAuth. 
+ -   [Demo Video](https://youtu.be/EwcvA4PUlV0) A two-minute introduction that covers the basics of using EasyAuth.  
+ -   [Tutorial Video](https://youtu.be/YNa94wg6nqo) (10 minutes)  
 
 ### [Readme](https://github.com/jdalbey/EasyAuth)
  -   Project repository overview
