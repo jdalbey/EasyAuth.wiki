@@ -47,15 +47,15 @@ During authentication you simply click the TOTP to copy it and then paste it int
 
  - Stores your secret keys encrypted in a vault on your local machine (doesn't rely on third-party cloud services).
  - Automatically finds QR codes displayed on the screen.  No need to scan QR codes with your phone.
- - QR codes can be read from an image file.
  - Generates Time-based One-time Passwords from your secret keys.
  - Accounts are displayed in a scrollable list with a search feature.
+ - Website icons are displayed for easily identifying each entry.
  - The list can be sorted alphabetically, by usage frequency, or by most recently used.
  - The list can be manually reordered to achieve a custom ordering. 
  - Vault entries can be displayed as QR codes for migration to other applications.
  - Export and Import vault to plain-text JSON file or otpauth URI format.
+ - QR codes can be read from an image file.
  - Familiar easy-to-navigate desktop GUI.
- - Automatically finds favicons for many sites that offer TOTP verification.
  - GUI includes light and dark themes.
  - Preferences dialog has useful customization settings.
 
@@ -119,7 +119,7 @@ Entry dialog.
 
 - Quick Start - a brief one-page summary of the essential steps of using EasyAuth.
 - User Manual - a link to this user manual
-- About - a dialog displaying the version number and build date and a link to the repository on Github.
+- About - a dialog displaying the version number and build date and a link to the website.
 
 
 
@@ -372,10 +372,11 @@ The dark option presents light text on a dark background.
 
 ### 7.1 External Files
 
-EasyAuth manages two external files:
+EasyAuth manages three external files:
 
 * the "vault":  the stored secret keys and associated information.
 * configuration file: preference settings
+* window config file: application window size and position
 
 #### The Vault
 
@@ -449,21 +450,6 @@ The setting describes the logging level for output of log messages. There are fo
 
 Read more about Python [logging](https://docs.python.org/3/library/logging.html).
 
-##### Alt ID
-`alt_id =` 
-
-The secret keys are encrypted using a unique machine id and thus a vault is tied to a particular machine.
-If you move the vault file to a different device and run EasyAuth it won't be able to decrypt the secret keys.
-In most cases the preferred approach is to use the Export feature on one machine and then Import the file on the second device.
-However they are unusual situations where sharing a vault is preferred.
-An example use case might be if someone stores their vault on a Network Attached Storage device and accesses the vault from two different machines.
-This setting provides a way to specify an alternate id to the machine id.
-In this scenario the config file on the auxiliary device can set the `alt_id` setting to the machine id of the primary machine, so they can both access the vault.    
-To find your machine id, open a python console and enter:
-```
-import machineid  
-print (machineid.id())
-```
   
 ##### Vault location
 
