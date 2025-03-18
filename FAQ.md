@@ -2,7 +2,7 @@
 Questions about System Requirements and Installation.  
 
 Q: Where can I find a download for my operating system?  
-A: Look on this [Releases](https://github.com/jdalbey/EasyAuth/releases/latest) page for the latest release and look for "Available Binaries".
+A: Look on this [Releases](https://github.com/jdalbey/EasyAuth/releases/latest) page for the latest release and look for "Available Downloads".
 
 ## Usage
 Questions about using EasyAuth.  
@@ -51,3 +51,6 @@ A: GLIBC (GNU C Library) is the standard C library used by most Linux distributi
 It is commonly found in Linux distributions with kernel versions around 5.15+.
 You can determine the current version you have with this terminal command:  `ldd --version`
 Until I find a better solution, it seems like upgrading the GLIBC library or the kernel itself may fix the problem.
+
+Q: When registering with a website for 2FA I was able to scan the QR code into EasyAuth but then I got distracted and by the time I entered the TOTP into the website it had timed out.  So I have to start the registration process over with a new QR code.  However EasyAuth says "A vault entry with Provider and user already exists".  
+A: Delete the faulty vault entry and then re-register with the website. [Directions](https://github.com/jdalbey/EasyAuth/wiki/User-Manual#42-deleting-an-entry-from-the-vault)  
