@@ -334,7 +334,7 @@ In this case both items appear in the vault with the merged item displaying an e
 
 ## 5.3 Migrating your Vault to a different device
 
-If you install EasyAuth on multiple devices, the way to migrate your vault is to use Export/Import. Export the vault from the original device (which yields an unencrypted plain text file) and then Import this file to the destination device.  See [section 5.1](51-exporting-the-vault).
+If you install EasyAuth on multiple devices, the way to migrate your vault is to use Export/Import. Export the vault from the original device (which yields an unencrypted plain text file) and then Import this file to the destination device.  See [section 5.1](User-Manual#51-exporting-the-vault).
 
 Note that simply doing a file copy of a vault to a different device doesn't work. If you attempt this EasyAuth will report the vault as empty and the console log will show an error "Invalid vault format" because the vault is cryptographically tied to a specific device.
 
